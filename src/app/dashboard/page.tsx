@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { StartAssessmentButton } from "@/components/start-assessment-button";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -30,7 +31,7 @@ export default async function DashboardPage() {
             <p className="text-xs font-semibold tracking-[.18em] text-signal">YOUR NEXT STEP</p>
             <h2 className="mt-5 max-w-lg text-3xl font-semibold tracking-[-.04em]">Your first MindGate assessment is being prepared.</h2>
             <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">The assessment experience is the next implementation milestone. Your account is ready; question selection, response saving and evaluation will be connected next.</p>
-            <span className="mt-8 inline-flex rounded-full border border-white/15 px-4 py-2 text-xs text-white/60">Assessment workspace · In development</span>
+            <StartAssessmentButton />
           </div>
           <div className="rounded-[1.7rem] border border-ink/10 bg-white p-8">
             <p className="text-xs font-semibold tracking-[.18em] text-violet">YOUR ACTIVITY</p>
@@ -42,7 +43,7 @@ export default async function DashboardPage() {
         <section className="mt-12">
           <div className="flex items-end justify-between"><div><p className="text-xs font-semibold tracking-[.18em] text-violet">RECENT HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Your journey so far</h2></div><span className="text-xs text-ink/40">Private to your account</span></div>
           <div className="mt-5 rounded-2xl border border-ink/10 bg-white p-6">
-            {!attempts?.length ? <p className="text-sm text-ink/50">Nothing here yet. Your first assessment will create your starting point.</p> : <ul className="divide-y divide-ink/8">{attempts.map((attempt) => <li key={attempt.id} className="flex items-center justify-between gap-4 py-4 text-sm"><span className="font-medium">Assessment attempt</span><span className="text-xs capitalize text-ink/50">{attempt.status.replaceAll("_", " ")}</span></li>)}</ul>}
+            {!attempts?.length ? <p className="text-sm text-ink/50">Nothing here yet. Your first assessment will create your starting point.</p> : <ul className="divide-y divide-ink/8">{attempts.map((attempt) => <li key={attempt.id} className="flex items-center justify-between gap-4 py-4 text-sm"><div><span className="font-medium">Assessment attempt</span><p className="mt-1 text-[11px] text-ink/40">{new Date(attempt.created_at).toLocaleDateString()}</p></div><div className="flex items-center gap-3"><span className="text-xs capitalize text-ink/50">{attempt.status.replaceAll("_", " ")}</span>{attempt.status === "draft" && <Link href={`/dashboard/assessment/${attempt.id}`} className="text-xs font-semibold text-violet hover:underline">Continue →</Link>}</div></li>)}</ul>}
           </div>
         </section>
       </section>
