@@ -7,6 +7,11 @@ import { createClient } from "@/lib/supabase/client";
 
 type AuthFormProps = { mode: "login" | "register" };
 
+function getAuthRedirectUrl() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+  return new URL("/auth/callback", siteUrl).toString();
+}
+
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -40,7 +45,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               accepted_privacy: privacy,
               accepted_ai_processing: aiConsent
             },
-            emailRedirectTo: `${window.location.origin}/auth/callback`
+            emailRedirectTo: getAuthRedirectUrl()
           }
         });
 
