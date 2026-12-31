@@ -1,0 +1,40 @@
+name: MindGate database schema recovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify database connection secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add SUPABASE_DB_URL as a GitHub Actions repository secret before running this workflow."
+            exit 1
+          fi
+
+      - name: Export application schema only
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          docker run --rm \
+            -e SUPABASE_DB_URL \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            postgres:17-alpine \
+            sh -lc 'pg_dump "$SUPABASE_DB_URL" --schema-only --no-owner --no-privileges --schema=public --schema=app_private --file=/work/mindgate-schema.sql'
+
+      - name: Upload schema export
+        uses: actions/upload-artifact@v4
+        with:
+          name: mindgate-schema-only
+          path: mindgate-schema.sql
+          if-no-files-found: error
+          retention-days: 7
