@@ -18,6 +18,8 @@ type Detail = {
   }>;
 };
 
+type AdminDetailRpcClient = { rpc: (name: "admin_user_detail", args: { p_user_id: string }) => Promise<{ data: unknown; error: { message: string } | null }> };
+
 export default async function AdminUserDetail({params}:Props) {
   const {userId}=await params;
   const supabase=await createClient();
