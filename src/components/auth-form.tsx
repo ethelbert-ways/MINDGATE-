@@ -78,6 +78,26 @@ export function AuthForm({ mode }: AuthFormProps) {
     }
   }
 
+  async function resendVerification() {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      const { error: resendError } = await createClient().auth.resend({
+        type: "signup",
+        email: email.trim().toLowerCase(),
+        options: { emailRedirectTo: getAuthRedirectUrl() }
+      });
+      if (resendError) throw resendError;
+      setMessage("A fresh verification link has been sent. Check your inbox.");
+      setCanResendVerification(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to resend the verification email.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="w-full max-w-md">
       <div className="mb-9">
