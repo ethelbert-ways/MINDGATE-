@@ -29,8 +29,8 @@ export default async function DashboardPage() {
         <div className="mt-10 grid gap-4 md:grid-cols-[1.15fr_.85fr]">
           <div className="rounded-[1.7rem] bg-ink p-8 text-white sm:p-10">
             <p className="text-xs font-semibold tracking-[.18em] text-signal">YOUR NEXT STEP</p>
-            <h2 className="mt-5 max-w-lg text-3xl font-semibold tracking-[-.04em]">Your first MindGate assessment is being prepared.</h2>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">The assessment experience is the next implementation milestone. Your account is ready; question selection, response saving and evaluation will be connected next.</p>
+            <h2 className="mt-5 max-w-lg text-3xl font-semibold tracking-[-.04em]">Your thinking, explored from five different angles.</h2>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">Start an assessment whenever you are ready. Your responses are saved as you work, then reviewed across five different dimensions.</p>
             <StartAssessmentButton />
           </div>
           <div className="rounded-[1.7rem] border border-ink/10 bg-white p-8">
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
         <section className="mt-12">
           <div className="flex items-end justify-between"><div><p className="text-xs font-semibold tracking-[.18em] text-violet">RECENT HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Your journey so far</h2></div><span className="text-xs text-ink/40">Private to your account</span></div>
           <div className="mt-5 rounded-2xl border border-ink/10 bg-white p-6">
-            {!attempts?.length ? <p className="text-sm text-ink/50">Nothing here yet. Your first assessment will create your starting point.</p> : <ul className="divide-y divide-ink/8">{attempts.map((attempt) => <li key={attempt.id} className="flex items-center justify-between gap-4 py-4 text-sm"><div><span className="font-medium">Assessment attempt</span><p className="mt-1 text-[11px] text-ink/40">{new Date(attempt.created_at).toLocaleDateString()}</p></div><div className="flex items-center gap-3"><span className="text-xs capitalize text-ink/50">{attempt.status.replaceAll("_", " ")}</span>{attempt.status === "draft" && <Link href={`/dashboard/assessment/${attempt.id}`} className="text-xs font-semibold text-violet hover:underline">Continue →</Link>}</div></li>)}</ul>}
+            {!attempts?.length ? <p className="text-sm text-ink/50">Nothing here yet. Your first assessment will create your starting point.</p> : <ul className="divide-y divide-ink/8">{attempts.map((attempt) => <li key={attempt.id} className="flex items-center justify-between gap-4 py-4 text-sm"><div><span className="font-medium">Assessment attempt</span><p className="mt-1 text-[11px] text-ink/40">{new Date(attempt.created_at).toLocaleDateString()}</p></div><div className="flex items-center gap-3"><span className="text-xs capitalize text-ink/50">{attempt.status.replaceAll("_", " ")}</span>{attempt.status === "draft" ? <Link href={`/dashboard/assessment/${attempt.id}`} className="text-xs font-semibold text-violet hover:underline">Continue →</Link> : ["submitted", "evaluating", "evaluated", "evaluation_failed"].includes(attempt.status) ? <Link href={`/dashboard/assessment/${attempt.id}/results`} className="text-xs font-semibold text-violet hover:underline">{attempt.status === "evaluated" ? "View report →" : "View status →"}</Link> : null}</div></li>)}</ul>}
           </div>
         </section>
       </section>
