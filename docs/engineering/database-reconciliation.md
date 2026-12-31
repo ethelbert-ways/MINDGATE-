@@ -40,8 +40,18 @@ This document records a read-only inspection of the existing MindGate Supabase p
 - Existing security-definer helpers use an empty search path and are not exposed for direct anon/authenticated execution in the inspected grants. Keep privileged helpers server-only.
 - The Supabase advisor has outstanding foreign-key indexing recommendations. Review query plans and add indexes selectively rather than blindly applying every suggestion.
 
+## Implementation update — 2026-12-31
+
+The additive migration `20261231215653_answer_evaluations_and_background_jobs` has now been applied and verified.
+
+- Added `answer_evaluations` with answer ownership, evaluation-version metadata, independent run history, structured result, status/failure fields, usage metadata and current-run constraints.
+- Added `background_jobs` with idempotency, bounded retries, delayed availability and worker-lock fields.
+- Added `claim_background_jobs`, which uses `FOR UPDATE SKIP LOCKED` and is executable by `service_role` only.
+- RLS is enabled on both tables. Authenticated users have read-only access to their own answer evaluations. Background jobs have no client policies and remain server-only.
+- Verification confirmed both tables exist, both have RLS enabled, and anon/authenticated roles cannot claim jobs.
+
+The existing attempt-level `evaluations` table remains responsible for the combined report. No existing user data was changed and no existing RLS policy was relaxed.
+
 ## Next additive migration plan
 
-Prepare, review and test an additive migration for answer-level evaluations and the background job mechanism. Keep the current attempt-level `evaluations` table for the combined report. Do not modify existing user data or relax RLS. Add organisation tables in a separate migration after the tenant boundary and membership rules are fully specified.
-
-No production schema changes were made during this inspection.
+Implement and test organisation/membership structures separately after the tenant boundary and membership rules are fully specified. Then build the trusted assessment orchestration and queue worker services.
