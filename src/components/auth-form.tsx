@@ -98,8 +98,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
         {isRegister && (
           <div className="space-y-3 rounded-2xl bg-white/75 p-4 text-xs leading-5 text-ink/65">
-            <label className="flex items-start gap-3"><input type="checkbox" checked={terms} onChange={(event) => setTerms(event.target.checked)} required className="mt-1 accent-violet" /><span>I agree to the <Link className="font-semibold text-violet underline" href="/terms" target="_blank">Terms of Service</Link>.</span></label>
-            <label className="flex items-start gap-3"><input type="checkbox" checked={privacy} onChange={(event) => setPrivacy(event.target.checked)} required className="mt-1 accent-violet" /><span>I have read the <Link className="font-semibold text-violet underline" href="/privacy" target="_blank">Privacy Notice</Link>.</span></label>
+            <label className="flex items-start gap-3"><input type="checkbox" checked={terms} onChange={(event) => setTerms(event.target.checked)} required className="mt-1 accent-violet" /><span>I agree to the <Link className="font-semibold text-violet underline" href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</Link>.</span></label>
+            <label className="flex items-start gap-3"><input type="checkbox" checked={privacy} onChange={(event) => setPrivacy(event.target.checked)} required className="mt-1 accent-violet" /><span>I have read the <Link className="font-semibold text-violet underline" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</Link>.</span></label>
             <label className="flex items-start gap-3"><input type="checkbox" checked={aiConsent} onChange={(event) => setAiConsent(event.target.checked)} required className="mt-1 accent-violet" /><span>I understand that assessment responses are processed by an AI service to produce my requested observations. My responses will not be used to make an automatic decision about my eligibility for work, education or other opportunities.</span></label>
           </div>
         )}
@@ -112,7 +112,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </button>
       </form>
 
-      <p className="mt-4 text-right text-xs"><Link href="/forgot-password" className="font-semibold text-violet hover:underline">Forgot password?</Link></p>
+      {!isRegister && <p className="mt-4 text-right text-xs"><Link href="/forgot-password" className="font-semibold text-violet hover:underline">Forgot password?</Link></p> }
       <p className="mt-7 text-center text-sm text-ink/55">
         {isRegister ? "Already have an account?" : "New to MindGate?"}{" "}
         <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-violet hover:underline">{isRegister ? "Sign in" : "Create an account"}</Link>
