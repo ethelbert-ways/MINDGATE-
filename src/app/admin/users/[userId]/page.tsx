@@ -25,7 +25,8 @@ export default async function AdminUserDetail({params}:Props) {
   if(!user) redirect("/login");
   const {data:allowed}=await supabase.rpc("is_mindgate_admin");
   if(!allowed) redirect("/dashboard");
-  const {data,error}=await (supabase as any).rpc("admin_user_detail",{p_user_id:userId});
+  const adminClient = supabase as unknown as AdminDetailRpcClient;
+  const {data,error}=await adminClient.rpc("admin_user_detail",{p_user_id:userId});
   if(error) {
     if(String(error.message).includes("USER_NOT_FOUND")) notFound();
     return <main className="min-h-screen bg-mist p-8"><Link href="/admin" className="text-sm text-violet">← Admin board</Link><p className="mt-8">Unable to load this account review.</p></main>;
