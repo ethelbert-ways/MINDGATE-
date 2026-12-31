@@ -112,6 +112,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </button>
       </form>
 
+      <p className="mt-4 text-right text-xs"><Link href="/forgot-password" className="font-semibold text-violet hover:underline">Forgot password?</Link></p>
       <p className="mt-7 text-center text-sm text-ink/55">
         {isRegister ? "Already have an account?" : "New to MindGate?"}{" "}
         <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-violet hover:underline">{isRegister ? "Sign in" : "Create an account"}</Link>
