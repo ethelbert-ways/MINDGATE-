@@ -27,7 +27,7 @@ export default function Home() {
           <a href="#dimensions" className="transition hover:text-ink">What we explore</a>
           <a href="#principles" className="transition hover:text-ink">Our principles</a>
         </div>
-        <a href="#start" className="rounded-full bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-violet">Get started <span aria-hidden="true">↗</span></a>
+        <div className="flex items-center gap-4"><Link href="/login" className="hidden text-sm font-semibold text-ink/65 transition hover:text-violet sm:inline">Sign in</Link><Link href="/register" className="rounded-full bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-violet">Get started <span aria-hidden="true">↗</span></Link></div>
       </nav>
 
       <section className="relative mx-auto grid max-w-7xl gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:px-10 lg:pb-32 lg:pt-24">
@@ -43,7 +43,7 @@ export default function Home() {
             Understand how you think, discover what you can develop, and demonstrate your capabilities through meaningful challenges.
           </p>
           <div id="start" className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#approach" className="rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-0.5 hover:bg-violet">Explore MindGate <span aria-hidden="true">↗</span></a>
+            <Link href="/register" className="rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-0.5 hover:bg-violet">Create your space <span aria-hidden="true">↗</span></Link>
             <span className="text-sm text-ink/50">Built around evidence, not assumptions.</span>
           </div>
           <div className="mt-16 flex items-center gap-8 border-t border-ink/10 pt-7">
