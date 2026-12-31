@@ -9,6 +9,7 @@ type DirectoryUser = {
   evaluated_count: number; staff_role: string | null;
 };
 type DirectoryResult = { users: DirectoryUser[]; total: number; generated_at: string };
+type AdminRpcClient = { rpc: (name: string, args: Record<string, string | number | null>) => Promise<{ data: unknown; error: { message: string } | null }> };
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
@@ -17,7 +18,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   if (!user) redirect("/login");
   const { data: allowed } = await supabase.rpc("is_mindgate_admin");
   if (!allowed) redirect("/dashboard");
-  const { data, error } = await (supabase as any).rpc("admin_user_directory", {
+  const adminClient = supabase as unknown as AdminRpcClient;
+  const { data, error } = await adminClient.rpc("admin_user_directory", {
     p_search: q.trim() || null, p_limit: 100, p_offset: 0
   });
   const result = data as DirectoryResult | null;
