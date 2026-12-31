@@ -21,7 +21,7 @@ export default async function DashboardPage() {
     <main className="min-h-screen bg-mist text-ink">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
         <Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-sm font-bold text-signal">M</span><span className="text-lg font-semibold tracking-tight">mindgate<span className="text-violet">.</span></span></Link>
-        <div className="flex items-center gap-4">{isAdmin && <Link href="/admin/processing" className="text-xs font-semibold text-violet hover:underline">Admin</Link>}<form action="/auth/signout" method="post"><button className="rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold transition hover:border-violet hover:text-violet">Sign out</button></form></div>
+        <div className="flex items-center gap-4">{isAdmin && <Link href="/admin" className="text-xs font-semibold text-violet hover:underline">Admin</Link>}<form action="/auth/signout" method="post"><button className="rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold transition hover:border-violet hover:text-violet">Sign out</button></form></div>
       </nav>
       <section className="mx-auto max-w-7xl px-6 pb-20 pt-10 lg:px-10">
         <p className="text-xs font-semibold tracking-[.2em] text-violet">PERSONAL WORKSPACE</p>
