@@ -11,12 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Verify database connection secret
+      - name: Verify recovery secrets
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SCHEMA_EXPORT_PASSPHRASE: ${{ secrets.SCHEMA_EXPORT_PASSPHRASE }}
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then
-            echo "::error::Add SUPABASE_DB_URL as a GitHub Actions repository secret before running this workflow."
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$SCHEMA_EXPORT_PASSPHRASE" ]; then
+            echo "::error::Add SUPABASE_DB_URL and SCHEMA_EXPORT_PASSPHRASE as GitHub Actions repository secrets."
             exit 1
           fi
 
@@ -31,10 +32,20 @@ jobs:
             postgres:17-alpine \
             sh -lc 'pg_dump "$SUPABASE_DB_URL" --schema-only --no-owner --no-privileges --schema=public --schema=app_private --file=/work/mindgate-schema.sql'
 
-      - name: Upload schema export
+      - name: Encrypt schema export
+        env:
+          SCHEMA_EXPORT_PASSPHRASE: ${{ secrets.SCHEMA_EXPORT_PASSPHRASE }}
+        run: |
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 \
+            -pass env:SCHEMA_EXPORT_PASSPHRASE \
+            -in mindgate-schema.sql \
+            -out mindgate-schema.sql.enc
+          rm -f mindgate-schema.sql
+
+      - name: Upload encrypted schema export
         uses: actions/upload-artifact@v4
         with:
-          name: mindgate-schema-only
-          path: mindgate-schema.sql
+          name: mindgate-schema-only-encrypted
+          path: mindgate-schema.sql.enc
           if-no-files-found: error
           retention-days: 7
