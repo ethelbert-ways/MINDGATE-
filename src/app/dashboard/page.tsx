@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function DashboardPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) redirect("/login");
+
+  const [{ data: profile }, { data: attempts, error }] = await Promise.all([
+    supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle(),
+    supabase.from("assessment_attempts").select("id,status,created_at,submitted_at,evaluated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8)
+  ]);
+
+  const displayName = profile?.display_name || user.email?.split("@")[0] || "there";
+
+  return (
+    <main className="min-h-screen bg-mist text-ink">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+        <Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-sm font-bold text-signal">M</span><span className="text-lg font-semibold tracking-tight">mindgate<span className="text-violet">.</span></span></Link>
+        <form action="/auth/signout" method="post"><button className="rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold transition hover:border-violet hover:text-violet">Sign out</button></form>
+      </nav>
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-10 lg:px-10">
+        <p className="text-xs font-semibold tracking-[.2em] text-violet">PERSONAL WORKSPACE</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl">Welcome, {displayName}.</h1>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/60">This is your private space to understand your thinking, reflect on what you demonstrate, and follow your development over time.</p>
+        <div className="mt-10 grid gap-4 md:grid-cols-[1.15fr_.85fr]">
+          <div className="rounded-[1.7rem] bg-ink p-8 text-white sm:p-10">
+            <p className="text-xs font-semibold tracking-[.18em] text-signal">YOUR NEXT STEP</p>
+            <h2 className="mt-5 max-w-lg text-3xl font-semibold tracking-[-.04em]">Your first MindGate assessment is being prepared.</h2>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-white/55">The assessment experience is the next implementation milestone. Your account is ready; question selection, response saving and evaluation will be connected next.</p>
+            <span className="mt-8 inline-flex rounded-full border border-white/15 px-4 py-2 text-xs text-white/60">Assessment workspace · In development</span>
+          </div>
+          <div className="rounded-[1.7rem] border border-ink/10 bg-white p-8">
+            <p className="text-xs font-semibold tracking-[.18em] text-violet">YOUR ACTIVITY</p>
+            <p className="mt-5 text-4xl font-semibold tracking-tight">{error ? "—" : attempts?.length ?? 0}</p>
+            <p className="mt-2 text-sm text-ink/55">Assessment attempts</p>
+            <div className="mt-7 border-t border-ink/10 pt-5 text-xs leading-6 text-ink/45">{error ? "Activity history is temporarily unavailable." : attempts?.length ? "Your recent attempts will appear in the history section." : "Your assessment history will appear here after your first attempt."}</div>
+          </div>
+        </div>
+        <section className="mt-12">
+          <div className="flex items-end justify-between"><div><p className="text-xs font-semibold tracking-[.18em] text-violet">RECENT HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Your journey so far</h2></div><span className="text-xs text-ink/40">Private to your account</span></div>
+          <div className="mt-5 rounded-2xl border border-ink/10 bg-white p-6">
+            {!attempts?.length ? <p className="text-sm text-ink/50">Nothing here yet. Your first assessment will create your starting point.</p> : <ul className="divide-y divide-ink/8">{attempts.map((attempt) => <li key={attempt.id} className="flex items-center justify-between gap-4 py-4 text-sm"><span className="font-medium">Assessment attempt</span><span className="text-xs capitalize text-ink/50">{attempt.status.replaceAll("_", " ")}</span></li>)}</ul>}
+          </div>
+        </section>
+      </section>
+    </main>
+  );
+}
