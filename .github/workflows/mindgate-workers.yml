@@ -1,0 +1,43 @@
+name: MindGate background workers
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mindgate-background-workers
+  cancel-in-progress: false
+
+jobs:
+  process-queues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      WORKER_BASE_URL: https://mindgate-one.vercel.app
+    steps:
+      - name: Check worker secret availability
+        if: env.CRON_SECRET == ''
+        run: echo "Worker calls skipped. Add the CRON_SECRET repository secret to activate processing."
+
+      - name: Process answer evaluations
+        if: env.CRON_SECRET != ''
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 75 \
+            --request POST \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "${WORKER_BASE_URL}/api/internal/workers/answer-evaluations"
+
+      - name: Compose assessment reports
+        if: env.CRON_SECRET != ''
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 45 \
+            --request POST \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "${WORKER_BASE_URL}/api/internal/workers/attempt-reports"
