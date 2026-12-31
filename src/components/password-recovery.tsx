@@ -4,6 +4,13 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
+function getAuthRedirectUrl(nextPath: string) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+  const url = new URL("/auth/callback", siteUrl);
+  url.searchParams.set("next", nextPath);
+  return url.toString();
+}
+
 export function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -17,8 +24,7 @@ export function ForgotPasswordForm() {
     setMessage("");
     try {
       const supabase = createClient();
-      const redirectTo = new URL("/auth/callback?next=/reset-password", window.location.origin).toString();
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo });
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: getAuthRedirectUrl("/reset-password") });
       if (resetError) throw resetError;
       setMessage("If an account exists for that email, a password reset link will be sent.");
     } catch (err) {
