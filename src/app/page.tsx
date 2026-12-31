@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const dimensions = [
   "Persistence",
   "Deep Thinking",
@@ -16,10 +18,10 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-mist text-ink">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-10">
-        <a href="/" className="flex items-center gap-3" aria-label="MindGate home">
+        <Link href="/" className="flex items-center gap-3" aria-label="MindGate home">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-sm font-bold text-signal">M</span>
           <span className="text-lg font-semibold tracking-tight">mindgate<span className="text-violet">.</span></span>
-        </a>
+        </Link>
         <div className="hidden items-center gap-8 text-sm text-ink/65 md:flex">
           <a href="#approach" className="transition hover:text-ink">Our approach</a>
           <a href="#dimensions" className="transition hover:text-ink">What we explore</a>
