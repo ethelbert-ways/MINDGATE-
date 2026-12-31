@@ -174,15 +174,13 @@ export async function POST(request: NextRequest) {
       const exhausted = job.attempt_count >= job.max_attempts || (!failure.transient && failure.code !== "ANSWER_EVALUATIONS_NOT_READY");
       await supabase.from("background_jobs").update({
         status: exhausted ? "dead" : "retry_wait",
-        available_at: new Date(Date.now() + Math.min(60, 2 ** job.attempt_count) * 60_000).toISOString(),
+        available_at: new Date(Date.now() + (failure.code === "ANSWER_EVALUATIONS_NOT_READY" ? 2 : Math.min(60, 2 ** job.attempt_count)) * 60_000).toISOString(),
         locked_at: null, locked_by: null, last_error: failure.code, updated_at: new Date().toISOString()
       }).eq("id", job.id).eq("locked_by", workerId);
-      if (failure.code === "ANSWER_EVALUATIONS_NOT_READY") {
-        await supabase.from("background_jobs").update({
-          status: "retry_wait",
-          available_at: new Date(Date.now() + 2 * 60_000).toISOString(),
-          locked_at: null, locked_by: null, last_error: failure.code, updated_at: new Date().toISOString()
-        }).eq("id", job.id).eq("locked_by", workerId);
+      if (exhausted && typeof job.payload.attempt_id === "string") {
+        await supabase.from("assessment_attempts").update({
+          status: "evaluation_failed", updated_at: new Date().toISOString()
+        }).eq("id", job.payload.attempt_id);
       }
       outcomes.push({ jobId: job.id, status: exhausted ? "dead" : "retry_wait" });
     }
