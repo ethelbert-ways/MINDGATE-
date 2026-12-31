@@ -11,6 +11,7 @@ type Report = {
   recommendations?: string[];
   limitations?: string[];
 };
+type AnswerResult = { evidence?: string[]; uncertainty?: string };
 
 export default async function AssessmentResultsPage({ params }: { params: Promise<{ attemptId: string }> }) {
   const { attemptId } = await params;
@@ -31,6 +32,27 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
         .select("dimension_id,evidence_level,observation,dimensions(name)")
         .eq("evaluation_id", evaluation.id).eq("user_id", user.id)
     : { data: [] };
+
+  const { data: questions } = evaluation
+    ? await supabase.from("assessment_questions").select("id,dimension_id")
+        .eq("attempt_id", attemptId).eq("user_id", user.id)
+    : { data: [] };
+  const { data: answers } = evaluation
+    ? await supabase.from("answers").select("id,assessment_question_id")
+        .eq("attempt_id", attemptId).eq("user_id", user.id)
+    : { data: [] };
+  const { data: answerEvaluations } = answers?.length
+    ? await supabase.from("answer_evaluations").select("answer_id,result")
+        .in("answer_id", answers.map((answer) => answer.id)).eq("user_id", user.id)
+        .eq("status", "succeeded").eq("is_current", true)
+    : { data: [] };
+
+  const resultByAnswer = new Map((answerEvaluations || []).map((item) => [item.answer_id, item.result as AnswerResult]));
+  const answerByQuestion = new Map((answers || []).map((answer) => [answer.assessment_question_id, answer.id]));
+  const evidenceByDimension = new Map((questions || []).map((question) => {
+    const answerId = answerByQuestion.get(question.id);
+    return [question.dimension_id, answerId ? resultByAnswer.get(answerId) : undefined] as const;
+  }));
 
   const report = (evaluation?.report || null) as Report | null;
   const isWaiting = !report && ["submitted", "evaluating"].includes(attempt.status);
@@ -56,12 +78,17 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
               <p className="text-xs font-semibold tracking-[.18em] text-violet">DIMENSION OBSERVATIONS</p>
               <h2 className="mt-2 text-2xl font-semibold">What your responses demonstrated</h2>
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                {(observations || []).map((item: any) => (
-                  <article key={item.dimension_id} className="rounded-3xl border border-ink/10 bg-white p-6">
-                    <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">{item.dimensions?.name || "Dimension"}</h3><span className="rounded-full bg-mist px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink/55">Evidence: {item.evidence_level}</span></div>
-                    <p className="mt-4 text-sm leading-7 text-ink/65">{item.observation}</p>
-                  </article>
-                ))}
+                {(observations || []).map((item) => {
+                  const details = evidenceByDimension.get(item.dimension_id);
+                  return (
+                    <article key={item.dimension_id} className="rounded-3xl border border-ink/10 bg-white p-6">
+                      <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">{(item.dimensions as { name?: string } | null)?.name || "Dimension"}</h3><span className="rounded-full bg-mist px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink/55">Evidence: {item.evidence_level}</span></div>
+                      <p className="mt-4 text-sm leading-7 text-ink/65">{item.observation}</p>
+                      {!!details?.evidence?.length && <div className="mt-5 border-l-2 border-violet/30 pl-4"><p className="text-[10px] font-semibold tracking-[.14em] text-violet">FROM YOUR RESPONSE</p>{details.evidence.map((excerpt, index) => <blockquote key={index} className="mt-2 text-xs italic leading-6 text-ink/60">“{excerpt}”</blockquote>)}</div>}
+                      {details?.uncertainty && <p className="mt-4 text-[11px] leading-5 text-ink/45"><strong>Uncertainty:</strong> {details.uncertainty}</p>}
+                    </article>
+                  );
+                })}
               </div>
             </section>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
