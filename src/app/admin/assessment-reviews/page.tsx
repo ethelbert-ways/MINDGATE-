@@ -39,13 +39,13 @@ export default async function AdminAssessmentReviewsPage() {
   const openCount = reviews.filter((review) => ["submitted", "in_review", "needs_information"].includes(review.status)).length;
 
   return <main className="min-h-screen bg-mist text-ink">
-    <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6">
+    <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
       <Link href="/admin" className="text-sm font-semibold text-violet">← Admin board</Link>
       <span className="text-sm font-semibold">MindGate / Assessment reviews</span>
     </nav>
-    <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
+    <section className="mx-auto max-w-7xl px-6 pb-20 pt-8">
       <p className="text-xs font-semibold tracking-[.2em] text-violet">USER SUPPORT / HUMAN REVIEW</p>
-      <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-4xl">Assessment review inbox</h1>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Assessment review inbox</h1>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/60">Review requests tied to a specific completed report. Reviewers can request context, provide a user-visible response, and record private handoff notes. The original AI report remains immutable; any formal correction should be recorded as a separate, versioned outcome.</p>
       <div className="mt-7 grid gap-4 sm:grid-cols-3">
         <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold text-ink/45">OPEN REQUESTS</p><p className="mt-2 text-3xl font-semibold">{openCount}</p></article>
@@ -62,9 +62,9 @@ export default async function AdminAssessmentReviewsPage() {
             </div>
             <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold capitalize text-ink/60">{review.status.replaceAll("_", " ")}</span>
           </div>
-          <div className="mt-5 grid min-w-0 gap-2 rounded-xl bg-mist/70 p-4 text-[11px] text-ink/50 sm:grid-cols-2">
-            <p className="min-w-0 break-all">Attempt: <span className="font-mono">{review.attempt_id}</span></p>
-            <p className="min-w-0 break-all">Evaluation snapshot: <span className="font-mono">{review.evaluation_id}</span></p>
+          <div className="mt-5 grid gap-2 rounded-xl bg-mist/70 p-4 text-[11px] text-ink/50 sm:grid-cols-2">
+            <p>Attempt: <span className="font-mono">{review.attempt_id}</span></p>
+            <p>Evaluation snapshot: <span className="font-mono">{review.evaluation_id}</span></p>
           </div>
           <p className="mt-5 whitespace-pre-wrap text-sm leading-7 text-ink/75">{review.message}</p>
           {(notesByReview.get(review.id) || []).length > 0 && <div className="mt-5 rounded-xl bg-amber-50/70 p-4"><p className="text-[10px] font-semibold tracking-[.14em] text-amber-800">PRIVATE STAFF NOTES</p>{(notesByReview.get(review.id) || []).map((note) => <p key={note.id} className="mt-2 whitespace-pre-wrap text-xs leading-6 text-ink/65">{note.note}<span className="ml-2 text-[10px] text-ink/35">{new Date(note.created_at).toLocaleString()}</span></p>)}</div>}

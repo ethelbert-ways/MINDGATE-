@@ -39,7 +39,7 @@ export function FeedbackForm({ source = "landing" }: FeedbackFormProps) {
   }
 
   return (
-    <section id="feedback" className="rounded-[1.7rem] border border-ink/10 bg-white p-7 sm:p-9">
+    <section id="feedback" className="rounded-[1.7rem] border border-ink/10 bg-white p-5 sm:p-9">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold tracking-[.18em] text-violet">YOUR VOICE MATTERS</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight">Help us make MindGate better.</h2>

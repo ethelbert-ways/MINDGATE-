@@ -17,13 +17,13 @@ export default async function AdminStaffPage() {
   const staff = (data || []) as StaffMember[];
 
   return <main className="min-h-screen bg-mist text-ink">
-    <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6">
+    <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
       <Link href="/admin" className="text-sm font-semibold text-violet">← Admin board</Link>
       <span className="text-sm font-semibold">MindGate / Staff governance</span>
     </nav>
-    <section className="mx-auto max-w-4xl px-4 pb-20 pt-8 sm:px-6">
+    <section className="mx-auto max-w-4xl px-6 pb-20 pt-8">
       <p className="text-xs font-semibold tracking-[.2em] text-violet">ACCESS GOVERNANCE</p>
-      <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-4xl">Staff roles</h1>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Staff roles</h1>
       <p className="mt-3 text-sm leading-7 text-ink/60">Keep administrative access limited to people who need it. Reviewer access is read-only for user reviews; administrator access includes operational controls and staff governance.</p>
       <div className="mt-8"><StaffRoleControls /></div>
       <section className="mt-10 rounded-2xl border border-ink/10 bg-white p-6">

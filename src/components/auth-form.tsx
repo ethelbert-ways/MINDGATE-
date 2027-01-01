@@ -135,7 +135,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         )}
 
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-        {canResendVerification && <button type="button" onClick={resendVerification} disabled={busy || !email.trim()} className="w-full rounded-xl border border-violet/30 px-4 py-3 text-sm font-semibold text-violet disabled:opacity-50">Resend verification email</button>}\n        {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
+        {canResendVerification && <button type="button" onClick={resendVerification} disabled={busy || !email.trim()} className="w-full rounded-xl border border-violet/30 px-4 py-3 text-sm font-semibold text-violet disabled:opacity-50">Resend verification email</button>}{message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
 
         <button type="submit" disabled={busy || (isRegister && (!terms || !privacy || !aiConsent))} className="w-full rounded-xl bg-ink px-5 py-4 text-sm font-semibold text-white transition hover:bg-violet disabled:cursor-not-allowed disabled:opacity-50">
           {busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"} <span aria-hidden="true">↗</span>

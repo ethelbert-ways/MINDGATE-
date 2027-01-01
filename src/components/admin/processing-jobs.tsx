@@ -29,7 +29,7 @@ export function ProcessingJobs({ jobs }: { jobs: Job[] }) {
           <p className="mt-2 text-xs text-ink/50">Attempts {job.attempt_count}/{job.max_attempts} · Created {new Date(job.created_at).toLocaleString()}</p>
           {job.last_error && <p className="mt-2 text-xs text-rose-700">Failure code: {job.last_error}</p>}
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
           <span className="text-[10px] text-ink/40">Updated {new Date(job.updated_at).toLocaleString()}</span>
           {["dead","retry_wait"].includes(job.status) && <button disabled={busy === job.id} onClick={() => retry(job.id)} className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white disabled:opacity-50">{busy === job.id ? "Queuing…" : "Retry job"}</button>}
         </div>
