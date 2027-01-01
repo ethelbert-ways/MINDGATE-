@@ -68,7 +68,7 @@ ${input.answer}`;
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
     }),
-    signal: AbortSignal.timeout(45_000)
+    signal: AbortSignal.timeout(38_000)
   });
   if (!response.ok) {
     let providerStatus = "";
