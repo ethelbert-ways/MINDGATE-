@@ -79,7 +79,13 @@ export async function POST(request: NextRequest) {
         status: "running", run_number: runNumber, triggered_by: "submission", is_current: false,
         started_at: new Date().toISOString()
       }).select("id").single();
-      if (insertError || !evaluation) throw new Error("EVALUATION_RECORD_CREATE_FAILED");
+      if (insertError || !evaluation) {
+        console.error("[mindgate-answer-worker] evaluation_record_insert_failed", {
+          code: insertError?.code ?? null,
+          constraint: insertError?.constraint ?? null
+        });
+        throw new Error(`EVALUATION_RECORD_CREATE_FAILED_${insertError?.code || "UNKNOWN"}`);
+      }
       evaluationId = evaluation.id;
 
       const evaluated = await evaluateWithGemini({
