@@ -69,8 +69,16 @@ ${input.answer}`;
     signal: AbortSignal.timeout(45_000)
   });
   if (!response.ok) {
-    const status = response.status;
-    throw new Error(status === 429 || status >= 500 ? "AI_PROVIDER_TEMPORARILY_UNAVAILABLE" : "AI_PROVIDER_REQUEST_REJECTED");
+    let providerStatus = "";
+    try {
+      const errorPayload = await response.json() as { error?: { status?: unknown } };
+      if (typeof errorPayload.error?.status === "string") {
+        providerStatus = "_" + errorPayload.error.status.replace(/[^A-Za-z0-9_]/g, "").toUpperCase().slice(0, 40);
+      }
+    } catch {
+      // Keep the HTTP status even if the provider returned a non-JSON error.
+    }
+    throw new Error(`AI_PROVIDER_HTTP_${response.status}${providerStatus}`);
   }
   const payload = await response.json() as {
     candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
