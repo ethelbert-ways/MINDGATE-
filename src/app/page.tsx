@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeedbackForm } from "@/components/feedback-form";
 
 const dimensions = [
   "Persistence",
@@ -115,6 +116,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-10"><FeedbackForm source="landing" /></section>
 
       <footer className="border-t border-ink/10 px-6 py-8 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-ink/45 sm:flex-row"><span>© {new Date().getFullYear()} MindGate. A project by Ethel-devs.</span><span>Understand. Develop. Demonstrate.</span></div>
