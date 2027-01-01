@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { FeedbackForm } from "@/components/feedback-form";
 
 type Report = {
   title?: string;
@@ -105,6 +106,7 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
             <Link href="/dashboard" className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">Return to dashboard</Link>
           </div>
         )}
+        <div className="mt-10"><FeedbackForm source="assessment_results" /></div>
       </section>
     </main>
   );
