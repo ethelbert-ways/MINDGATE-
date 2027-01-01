@@ -20,23 +20,27 @@ jobs:
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       WORKER_BASE_URL: https://mindgate-one.vercel.app
     steps:
-      - name: Check worker secret availability
-        if: env.CRON_SECRET == ''
-        run: echo "Worker calls skipped. Add the CRON_SECRET repository secret to activate processing."
+      - name: Validate worker configuration
+        run: |
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "::error::CRON_SECRET is missing from GitHub Actions secrets. Workers cannot authenticate to MindGate."
+            exit 1
+          fi
+          echo "Worker authentication secret is present."
 
       - name: Process answer evaluations
-        if: env.CRON_SECRET != ''
         run: |
           curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 \
             --max-time 75 \
             --request POST \
             --header "Authorization: Bearer ${CRON_SECRET}" \
             "${WORKER_BASE_URL}/api/internal/workers/answer-evaluations"
 
       - name: Compose assessment reports
-        if: env.CRON_SECRET != ''
         run: |
           curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 \
             --max-time 45 \
             --request POST \
             --header "Authorization: Bearer ${CRON_SECRET}" \
