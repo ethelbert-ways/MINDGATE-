@@ -18,7 +18,7 @@ concurrency:
 jobs:
   process-queues:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     env:
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       WORKER_BASE_URL: https://mindgate-one.vercel.app
@@ -32,19 +32,31 @@ jobs:
           echo "Worker authentication secret is present."
 
       - name: Process answer evaluations
+        shell: bash
         run: |
-          curl --fail-with-body --silent --show-error \
-            --connect-timeout 10 \
-            --max-time 75 \
-            --request POST \
-            --header "Authorization: Bearer ${CRON_SECRET}" \
-            "${WORKER_BASE_URL}/api/internal/workers/answer-evaluations"
+          set -euo pipefail
+          for invocation in 1 2 3 4 5; do
+            echo "Answer worker invocation ${invocation}/5"
+            response="$(curl --fail-with-body --silent --show-error \
+              --connect-timeout 8 \
+              --max-time 48 \
+              --request POST \
+              --header "Authorization: Bearer ${CRON_SECRET}" \
+              "${WORKER_BASE_URL}/api/internal/workers/answer-evaluations")"
+            echo "${response}"
+            processed="$(printf '%s' "${response}" | jq -er '.processed | numbers')"
+            if [ "${processed}" -eq 0 ]; then
+              echo "No currently available answer jobs. Queue pass complete."
+              break
+            fi
+          done
 
       - name: Compose assessment reports
+        if: success()
         run: |
           curl --fail-with-body --silent --show-error \
-            --connect-timeout 10 \
-            --max-time 45 \
+            --connect-timeout 8 \
+            --max-time 25 \
             --request POST \
             --header "Authorization: Bearer ${CRON_SECRET}" \
             "${WORKER_BASE_URL}/api/internal/workers/attempt-reports"
