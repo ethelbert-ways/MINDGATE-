@@ -66,7 +66,7 @@ ${input.answer}`;
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+      generationConfig: { responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "LOW" } }
     }),
     signal: AbortSignal.timeout(38_000)
   });
