@@ -81,8 +81,7 @@ export async function POST(request: NextRequest) {
       }).select("id").single();
       if (insertError || !evaluation) {
         console.error("[mindgate-answer-worker] evaluation_record_insert_failed", {
-          code: insertError?.code ?? null,
-          constraint: insertError?.constraint ?? null
+          code: insertError?.code ?? null
         });
         throw new Error(`EVALUATION_RECORD_CREATE_FAILED_${insertError?.code || "UNKNOWN"}`);
       }
