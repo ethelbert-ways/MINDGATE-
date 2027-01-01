@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   const workerId = `vercel-${crypto.randomUUID()}`;
   const { data: jobs, error: claimError } = await supabase.rpc("claim_answer_evaluation_jobs", {
     p_worker_id: workerId,
-    p_limit: 5
+    p_limit: 1
   });
   if (claimError) return NextResponse.json({ error: "Unable to claim evaluation jobs." }, { status: 500 });
 
