@@ -1,17 +1,3 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "MindGate — Understand. Develop. Demonstrate.",
-  description:
-    "A thoughtful environment for understanding demonstrated thinking capabilities and developing human potential."
-};
-
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
+import type {Metadata} from "next";import type {ReactNode} from "react";import {PwaRegister} from "@/components/pwa-register";import "./globals.css";
+export const metadata:Metadata={title:"MindGate — Understand. Develop. Demonstrate.",description:"A thoughtful environment for understanding demonstrated thinking capabilities and developing human potential.",manifest:"/manifest.webmanifest",themeColor:"#10141e",appleWebApp:{capable:true,statusBarStyle:"black-translucent",title:"MindGate"},icons:{icon:"/icon.svg",apple:"/icon.svg"}};
+export default function RootLayout({children}:Readonly<{children:ReactNode}>){return <html lang="en"><body><PwaRegister/>{children}</body></html>;}
