@@ -7,6 +7,8 @@ export type AnswerEvaluation = {
   uncertainty: string;
 };
 
+export const GEMINI_MODEL_ID = "gemini-3.8-flash";
+
 const allowedEvidence = new Set(["limited", "some", "clear", "strong"]);
 
 function isStringArray(value: unknown): value is string[] {
@@ -43,7 +45,7 @@ export async function evaluateWithGemini(input: {
 }): Promise<{ result: AnswerEvaluation; model: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("AI_PROVIDER_NOT_CONFIGURED");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = GEMINI_MODEL_ID;
   const prompt = `You are MindGate's evidence-focused assessment evaluator.
 Evaluate only the thinking demonstrated in the submitted answer, not the person's worth, intelligence, future success, employability, wealth, or identity.
 Do not infer stable personality traits from one response. Do not reward agreement with a preferred opinion.
