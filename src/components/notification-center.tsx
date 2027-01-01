@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 type NotificationItem = { id: string; title: string; body: string; href: string; created_at: string; read_at: string | null };
@@ -14,6 +14,7 @@ export function NotificationCenter({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const containerRef = useRef<HTMLDivElement>(null);
   const unread = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   const refresh = useCallback(async () => {
     const response = await fetch("/api/notifications", { cache: "no-store" });
@@ -26,6 +27,21 @@ export function NotificationCenter({ userId }: { userId: string }) {
     const timer = window.setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 45000);
     return () => { window.clearInterval(timer); void supabase.removeChannel(channel); };
   }, [refresh, userId]);
+  useEffect(() => {
+    if (!open) return;
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) setOpen(false);
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
   async function markRead(id: string) {
     await fetch("/api/notifications", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
     setItems((current) => current.map((item) => item.id === id ? { ...item, read_at: new Date().toISOString() } : item));
@@ -49,7 +65,7 @@ export function NotificationCenter({ userId }: { userId: string }) {
     } catch (error) { setNotice(error instanceof Error ? error.message : "Unable to enable push alerts."); }
     finally { setBusy(false); }
   }
-  return <div className="relative shrink-0">
+  return <div ref={containerRef} className="relative shrink-0">
     <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls="mindgate-notification-panel" className="whitespace-nowrap rounded-full border border-ink/15 bg-white px-3 py-2 text-xs font-semibold transition hover:border-violet">
       Notifications{unread > 0 && <span className="ml-2 rounded-full bg-violet px-2 py-0.5 text-[10px] text-white">{unread}</span>}
     </button>
