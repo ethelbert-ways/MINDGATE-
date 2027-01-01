@@ -12,7 +12,7 @@ export default async function DashboardPage() {
   const [{ data: profile }, { data: attempts, error }, { data: isAdmin }] = await Promise.all([
     supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle(),
     supabase.from("assessment_attempts").select("id,status,created_at,submitted_at,evaluated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(8),
-    supabase.rpc("is_mindgate_admin")
+    supabase.rpc("is_mindgate_staff")
   ]);
 
   const displayName = profile?.display_name || user.email?.split("@")[0] || "there";
