@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createUserNotification } from "@/lib/notifications";
 import { evaluateWithGemini, GEMINI_MODEL_ID } from "@/lib/ai/gemini";
 
 export const runtime = "nodejs";
@@ -122,6 +123,7 @@ export async function POST(request: NextRequest) {
         available_at: new Date(Date.now() + Math.min(60, 2 ** job.attempt_count) * 60_000).toISOString(),
         locked_at: null, locked_by: null, last_error: failure.code, updated_at: new Date().toISOString()
       }).eq("id", job.id).eq("locked_by", workerId);
+      if(exhausted&&typeof job.payload.user_id==="string"&&typeof job.payload.attempt_id==="string") await createUserNotification({userId:job.payload.user_id,type:"assessment_failed",title:"Your assessment needs attention",body:"We could not complete one part of the assessment processing. Your submitted responses remain saved; the team has been notified.",href:"/dashboard/assessment/"+job.payload.attempt_id+"/results",dedupeKey:"assessment-failed:"+job.payload.attempt_id,metadata:{attempt_id:job.payload.attempt_id}});
       outcomes.push({ jobId: job.id, status: exhausted ? "dead" : "retry_wait" });
     }
   }

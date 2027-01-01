@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createUserNotification } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -44,7 +45,10 @@ export async function POST(request: NextRequest) {
   try { supabase = createAdminClient(); }
   catch { return NextResponse.json({ error: "Report worker database is not configured." }, { status: 503 }); }
 
-  const workerId = `report-${crypto.randomUUID()}`;
+  const cutoff=new Date(Date.now()-10*60_000).toISOString();
+  const {data:delayed}=await supabase.from("assessment_attempts").select("id,user_id").in("status",["submitted","evaluating"]).lt("submitted_at",cutoff).limit(30);
+  for(const attempt of delayed||[]) await createUserNotification({userId:attempt.user_id,type:"assessment_delayed",title:"Your assessment is taking a little longer",body:"Your responses are still being processed. You do not need to submit them again; we will notify you when your report is ready.",href:"/dashboard/assessment/"+attempt.id+"/results",dedupeKey:"assessment-delayed:"+attempt.id,metadata:{attempt_id:attempt.id}});
+  const workerId = "report-" + crypto.randomUUID();
   const { data: jobs, error: claimError } = await supabase.rpc("claim_attempt_report_jobs", {
     p_worker_id: workerId,
     p_limit: 2
@@ -164,6 +168,7 @@ export async function POST(request: NextRequest) {
         last_error: null, updated_at: new Date().toISOString()
       }).eq("id", job.id).eq("locked_by", workerId);
       if (completionError) throw new Error("BACKGROUND_JOB_COMPLETION_FAILED");
+      await createUserNotification({userId,type:"assessment_ready",title:"Your MindGate report is ready",body:"Your assessment has finished processing. Your report is ready to review.",href:"/dashboard/assessment/"+attemptId+"/results",dedupeKey:"assessment-ready:"+attemptId,metadata:{attempt_id:attemptId,evaluation_id:evaluationId}});
       outcomes.push({ jobId: job.id, status: "completed" });
     } catch (error) {
       const failure = safeError(error);
@@ -180,6 +185,7 @@ export async function POST(request: NextRequest) {
         locked_at: null, locked_by: null, last_error: failure.code, updated_at: new Date().toISOString()
       }).eq("id", job.id).eq("locked_by", workerId);
       if (exhausted && typeof job.payload.attempt_id === "string") {
+        if(typeof job.payload.user_id==="string") await createUserNotification({userId:job.payload.user_id,type:"assessment_failed",title:"We could not finish your assessment",body:"Your submitted responses remain saved, but processing needs attention. Please contact MindGate support.",href:"/dashboard/assessment/"+job.payload.attempt_id+"/results",dedupeKey:"assessment-failed:"+job.payload.attempt_id,metadata:{attempt_id:job.payload.attempt_id}});
         await supabase.from("assessment_attempts").update({
           status: "evaluation_failed", updated_at: new Date().toISOString()
         }).eq("id", job.payload.attempt_id);
