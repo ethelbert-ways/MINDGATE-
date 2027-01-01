@@ -30,3 +30,15 @@ body {
 a {
   text-decoration: none;
 }
+
+/* Responsive safety rails shared by public, account and admin screens. */
+html, body { width:100%; min-width:320px; overflow-x:clip; }
+body { overflow-wrap:anywhere; }
+img, svg, video, canvas { max-width:100%; }
+input, select, textarea, button { max-width:100%; }
+button, a, input, select, textarea { -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:3px solid #8b72f6; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
