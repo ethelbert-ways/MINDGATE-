@@ -18,7 +18,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const [{ data: allowed }, { data: isAdmin }] = await Promise.all([supabase.rpc("is_mindgate_staff"), supabase.rpc("is_mindgate_admin")]);
+  const staffRpc = supabase as unknown as { rpc: (name: "is_mindgate_staff") => Promise<{ data: boolean | null }> };
+  const [{ data: allowed }, { data: isAdmin }] = await Promise.all([staffRpc.rpc("is_mindgate_staff"), supabase.rpc("is_mindgate_admin")]);
   if (!allowed) redirect("/dashboard");
   const adminClient = supabase as unknown as AdminRpcClient;
   const { data, error } = await adminClient.rpc("admin_user_directory", {
@@ -36,7 +37,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       <p className="text-xs font-semibold tracking-[.2em] text-violet">PLATFORM CONTROL CENTRE</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight">Admin board</h1>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/60">Review account activity, assessment outcomes and operational health. Personal assessment records are accessible only to authorised administrators and access to individual records is audited.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold text-ink/45">REGISTERED ACCOUNTS</p><p className="mt-3 text-3xl font-semibold">{result?.total ?? "—"}</p></article>
         <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold text-ink/45">ACCOUNTS WITH ASSESSMENTS</p><p className="mt-3 text-3xl font-semibold">{users.filter(x=>x.attempt_count>0).length}{result && result.total>100 ? "+" : ""}</p><p className="mt-1 text-xs text-ink/40">On this page</p></article>
         {isAdmin ? <Link href="/admin/processing" className="rounded-2xl border border-ink/10 bg-ink p-5 text-white transition hover:bg-violet"><p className="text-xs font-semibold text-white/55">SYSTEM OPERATIONS</p><p className="mt-3 text-xl font-semibold">Processing monitor ↗</p><p className="mt-1 text-xs text-white/55">Background jobs, evaluation states and retries</p></Link> : <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold text-ink/45">STAFF ACCESS</p><p className="mt-3 text-xl font-semibold">Read-only reviewer</p><p className="mt-1 text-xs text-ink/55">User review access only</p></article>}{isAdmin && <Link href="/admin/staff" className="rounded-2xl border border-ink/10 bg-white p-5 transition hover:border-violet"><p className="text-xs font-semibold text-ink/45">ACCESS GOVERNANCE</p><p className="mt-3 text-xl font-semibold">Staff roles ↗</p><p className="mt-1 text-xs text-ink/55">Grant or revoke admin and reviewer access</p></Link>}
