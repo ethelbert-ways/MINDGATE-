@@ -14,7 +14,8 @@ type Job = {
 
 function safeError(error: unknown) {
   const code = error instanceof Error ? error.message : "WORKER_UNKNOWN_ERROR";
-  const transient = code.includes("TEMPORARILY") || code.includes("TIMEOUT") || code.includes("FETCH");
+  const normalized = code.toUpperCase();
+  const transient = ["TEMPORARILY", "TIMEOUT", "TIMED OUT", "FETCH", "NETWORK", "ECONNRESET", "ECONNREFUSED", "EAI_AGAIN", "ABORT", "BACKGROUND_JOB_COMPLETION_FAILED"].some((marker) => normalized.includes(marker));
   return { code: code.slice(0, 80), transient };
 }
 
@@ -96,10 +97,11 @@ export async function POST(request: NextRequest) {
       }).eq("id", evaluationId);
       if (saveError) throw new Error("EVALUATION_RESULT_SAVE_FAILED");
 
-      await supabase.from("background_jobs").update({
+      const { error: completionError } = await supabase.from("background_jobs").update({
         status: "completed", completed_at: new Date().toISOString(), locked_at: null, locked_by: null,
         last_error: null, updated_at: new Date().toISOString()
       }).eq("id", job.id).eq("locked_by", workerId);
+      if (completionError) throw new Error("BACKGROUND_JOB_COMPLETION_FAILED");
       outcomes.push({ jobId: job.id, status: "completed" });
     } catch (error) {
       const failure = safeError(error);
