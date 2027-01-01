@@ -30,7 +30,7 @@ begin
   set status = 'running',
       attempt_count = case
         when candidates.previous_status = 'running'
-          then pg_catalog.greatest(j.attempt_count - 1, 0) + 1
+          then greatest(j.attempt_count - 1, 0) + 1
         else j.attempt_count + 1
       end,
       locked_at = pg_catalog.now(),
@@ -70,7 +70,7 @@ begin
   set status = 'running',
       attempt_count = case
         when candidates.previous_status = 'running'
-          then pg_catalog.greatest(j.attempt_count - 1, 0) + 1
+          then greatest(j.attempt_count - 1, 0) + 1
         else j.attempt_count + 1
       end,
       locked_at = pg_catalog.now(),
