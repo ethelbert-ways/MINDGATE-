@@ -106,7 +106,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           <span className="text-lg font-semibold tracking-tight text-ink">mindgate<span className="text-violet">.</span></span>
         </Link>
         <p className="mt-10 text-xs font-semibold tracking-[.2em] text-violet">{isRegister ? "YOUR NEXT CHAPTER" : "WELCOME BACK"}</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-.045em] text-ink">{isRegister ? "Create your space." : "Continue your journey."}</h1>
+        <h1 className="mt-3 break-words text-3xl font-semibold tracking-[-.045em] text-ink sm:text-4xl">{isRegister ? "Create your space." : "Continue your journey."}</h1>
         <p className="mt-3 text-sm leading-6 text-ink/60">{isRegister ? "A place to explore your thinking, reflect on what you demonstrate, and keep developing." : "Sign in to return to your private MindGate workspace."}</p>
       </div>
 

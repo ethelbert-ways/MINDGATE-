@@ -35,13 +35,13 @@ export default async function AdminFeedbackPage() {
     .order("created_at", { ascending: false }).limit(200);
 
   return <main className="min-h-screen bg-mist text-ink">
-    <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+    <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6">
       <Link href="/admin" className="text-sm font-semibold text-violet">← Admin board</Link>
       <span className="text-sm font-semibold">MindGate / Feedback</span>
     </nav>
-    <section className="mx-auto max-w-7xl px-6 pb-20 pt-8">
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
       <p className="text-xs font-semibold tracking-[.2em] text-violet">USER VOICE</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Feedback inbox</h1>
+      <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-4xl">Feedback inbox</h1>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-ink/60">Private feedback submitted by verified MindGate users. Replies can be sent directly to the verified email shown on each submission.</p>
       {error ? <p className="mt-8 rounded-2xl bg-white p-6 text-sm text-red-700">Unable to load feedback. Check staff access and try again.</p> : !feedback?.length ? <p className="mt-8 rounded-2xl border border-ink/10 bg-white p-8 text-sm text-ink/55">No feedback has been submitted yet.</p> : <div className="mt-8 space-y-4">
         {(feedback as FeedbackItem[]).map((item) => <article key={item.id} className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
