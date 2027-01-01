@@ -15,7 +15,7 @@ type Job = {
 function safeError(error: unknown) {
   const code = error instanceof Error ? error.message : "WORKER_UNKNOWN_ERROR";
   const normalized = code.toUpperCase();
-  const transient = ["TEMPORARILY", "TIMEOUT", "TIMED OUT", "FETCH", "NETWORK", "ECONNRESET", "ECONNREFUSED", "EAI_AGAIN", "ABORT", "BACKGROUND_JOB_COMPLETION_FAILED"].some((marker) => normalized.includes(marker));
+  const transient = ["TEMPORARILY", "TIMEOUT", "TIMED OUT", "FETCH", "NETWORK", "ECONNRESET", "ECONNREFUSED", "EAI_AGAIN", "ABORT", "BACKGROUND_JOB_COMPLETION_FAILED", "AI_PROVIDER_HTTP_429", "AI_PROVIDER_HTTP_5"].some((marker) => normalized.includes(marker));
   return { code: code.slice(0, 80), transient };
 }
 
