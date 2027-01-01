@@ -25,7 +25,7 @@ export default async function AdminUserDetail({params}:Props) {
   const supabase=await createClient();
   const {data:{user}}=await supabase.auth.getUser();
   if(!user) redirect("/login");
-  const {data:allowed}=await supabase.rpc("is_mindgate_admin");
+  const {data:allowed}=await supabase.rpc("is_mindgate_staff");
   if(!allowed) redirect("/dashboard");
   const adminClient = supabase as unknown as AdminDetailRpcClient;
   const {data,error}=await adminClient.rpc("admin_user_detail",{p_user_id:userId});
