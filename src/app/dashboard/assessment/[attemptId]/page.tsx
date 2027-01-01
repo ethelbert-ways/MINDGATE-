@@ -31,5 +31,5 @@ export default async function AssessmentPage({ params }: { params: Promise<{ att
     draft_text: answers.get(question.id) || ""
   }));
 
-  return <main className="min-h-screen bg-mist text-ink"><AssessmentWorkspace attemptId={attemptId} questions={questions} /></main>;
+  return <main className="min-h-screen overflow-x-clip bg-mist text-ink"><AssessmentWorkspace attemptId={attemptId} questions={questions} /></main>;
 }

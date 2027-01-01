@@ -106,7 +106,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           <span className="text-lg font-semibold tracking-tight text-ink">mindgate<span className="text-violet">.</span></span>
         </Link>
         <p className="mt-10 text-xs font-semibold tracking-[.2em] text-violet">{isRegister ? "YOUR NEXT CHAPTER" : "WELCOME BACK"}</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-.045em] text-ink">{isRegister ? "Create your space." : "Continue your journey."}</h1>
+        <h1 className="mt-3 break-words text-3xl font-semibold tracking-[-.045em] text-ink sm:text-4xl">{isRegister ? "Create your space." : "Continue your journey."}</h1>
         <p className="mt-3 text-sm leading-6 text-ink/60">{isRegister ? "A place to explore your thinking, reflect on what you demonstrate, and keep developing." : "Sign in to return to your private MindGate workspace."}</p>
       </div>
 
@@ -135,7 +135,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         )}
 
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-        {canResendVerification && <button type="button" onClick={resendVerification} disabled={busy || !email.trim()} className="w-full rounded-xl border border-violet/30 px-4 py-3 text-sm font-semibold text-violet disabled:opacity-50">Resend verification email</button>}\n        {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
+        {canResendVerification && <button type="button" onClick={resendVerification} disabled={busy || !email.trim()} className="w-full rounded-xl border border-violet/30 px-4 py-3 text-sm font-semibold text-violet disabled:opacity-50">Resend verification email</button>}{message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
 
         <button type="submit" disabled={busy || (isRegister && (!terms || !privacy || !aiConsent))} className="w-full rounded-xl bg-ink px-5 py-4 text-sm font-semibold text-white transition hover:bg-violet disabled:cursor-not-allowed disabled:opacity-50">
           {busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"} <span aria-hidden="true">↗</span>

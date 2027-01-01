@@ -18,7 +18,7 @@ const dimensions = [
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-mist text-ink">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-10">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 sm:py-7 lg:px-10">
         <Link href="/" className="flex items-center gap-3" aria-label="MindGate home">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-sm font-bold text-signal">M</span>
           <span className="text-lg font-semibold tracking-tight">mindgate<span className="text-violet">.</span></span>
@@ -47,7 +47,7 @@ export default function Home() {
             <Link href="/register" className="rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-0.5 hover:bg-violet">Create your space <span aria-hidden="true">↗</span></Link>
             <span className="text-sm text-ink/50">Built around evidence, not assumptions.</span>
           </div>
-          <div className="mt-16 flex items-center gap-8 border-t border-ink/10 pt-7">
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-ink/10 pt-7 sm:mt-16 sm:gap-8">
             <div><p className="text-2xl font-semibold tracking-tight">11</p><p className="mt-1 text-xs text-ink/50">Dimensions explored</p></div>
             <div className="h-9 w-px bg-ink/10" />
             <div><p className="text-2xl font-semibold tracking-tight">01</p><p className="mt-1 text-xs text-ink/50">Person at the centre</p></div>
@@ -60,7 +60,7 @@ export default function Home() {
           <div className="absolute -right-4 -top-8 h-40 w-40 rounded-full bg-signal/70 blur-2xl" />
           <div className="absolute -bottom-10 -left-8 h-44 w-44 rounded-full bg-violet/20 blur-3xl" />
           <div className="relative rounded-[2rem] border border-white bg-white/80 p-5 shadow-[0_30px_100px_-45px_rgba(16,20,30,.35)] backdrop-blur">
-            <div className="flex items-center justify-between border-b border-ink/8 px-2 pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/8 px-2 pb-5">
               <div><p className="text-xs font-medium text-ink/45">MINDGATE / PERSONAL</p><p className="mt-1 text-sm font-semibold">A closer look at your thinking</p></div>
               <span className="rounded-full bg-signal/35 px-3 py-1.5 text-[10px] font-semibold tracking-wide">DEVELOPMENT</span>
             </div>
@@ -82,7 +82,7 @@ export default function Home() {
                 <div className="mt-5 flex gap-1.5"><span className="h-2 w-2 rounded-full bg-ink" /><span className="h-2 w-2 rounded-full bg-ink/30" /><span className="h-2 w-2 rounded-full bg-ink/15" /></div>
               </div>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-mist px-4 py-3 text-xs"><span className="text-ink/55">A profile that evolves with you</span><span className="font-semibold text-violet">Explore →</span></div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-mist px-4 py-3 text-xs"><span className="text-ink/55">A profile that evolves with you</span><span className="font-semibold text-violet">Explore →</span></div>
           </div>
           <div className="absolute -right-3 top-1/2 hidden -translate-y-1/2 rounded-2xl border border-white bg-white px-4 py-3 shadow-xl sm:block"><p className="text-[10px] text-ink/45">THE MINDGATE PROMISE</p><p className="mt-1 text-xs font-semibold">Understand · Develop · Demonstrate</p></div>
         </div>

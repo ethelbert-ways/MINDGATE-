@@ -14,7 +14,7 @@ type Overview = {
 
 function Count({ label, values }: { label: string; values: Record<string, number> }) {
   const total = Object.values(values || {}).reduce((sum, value) => sum + value, 0);
-  return <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold tracking-wide text-ink/50">{label}</p><p className="mt-3 text-3xl font-semibold">{total}</p><p className="mt-2 text-xs text-ink/45">{Object.entries(values || {}).map(([key, value]) => `${key.replaceAll("_"," ")}: ${value}`).join(" · ") || "No records"}</p></article>;
+  return <article className="rounded-2xl border border-ink/10 bg-white p-5"><p className="text-xs font-semibold tracking-wide text-ink/50">{label}</p><p className="mt-3 text-3xl font-semibold">{total}</p><p className="mt-2 break-words text-xs leading-5 text-ink/45">{Object.entries(values || {}).map(([key, value]) => `${key.replaceAll("_"," ")}: ${value}`).join(" · ") || "No records"}</p></article>;
 }
 
 export default async function AdminProcessingPage() {
@@ -26,10 +26,10 @@ export default async function AdminProcessingPage() {
   const { data, error } = await supabase.rpc("admin_processing_overview");
   const overview = data as Overview | null;
   return <main className="min-h-screen bg-mist text-ink">
-    <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6"><Link href="/dashboard" className="text-sm font-semibold text-violet">← Personal workspace</Link><span className="text-sm font-semibold">MindGate / Admin</span></nav>
-    <section className="mx-auto max-w-7xl px-6 pb-20 pt-8">
+    <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6"><Link href="/dashboard" className="text-sm font-semibold text-violet">← Personal workspace</Link><span className="text-sm font-semibold">MindGate / Admin</span></nav>
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
       <p className="text-xs font-semibold tracking-[.2em] text-violet">OPERATIONS / PROCESSING</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Assessment processing</h1>
+      <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-4xl">Assessment processing</h1>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-ink/60">Operational visibility for background jobs and evaluation status. User responses and personal report content are intentionally excluded.</p>
       {error || !overview ? <div className="mt-8 rounded-2xl border border-ink/10 bg-white p-6 text-sm">Processing data is temporarily unavailable.</div> : <>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

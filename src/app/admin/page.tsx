@@ -29,13 +29,13 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const users = result?.users || [];
 
   return <main className="min-h-screen bg-mist text-ink">
-    <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+    <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6">
       <Link href="/dashboard" className="text-sm font-semibold text-violet">← Personal workspace</Link>
       <span className="text-sm font-semibold">MindGate / Administration</span>
     </nav>
-    <section className="mx-auto max-w-7xl px-6 pb-20 pt-8">
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
       <p className="text-xs font-semibold tracking-[.2em] text-violet">PLATFORM CONTROL CENTRE</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">Admin board</h1>
+      <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-4xl">Admin board</h1>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/60">Review account activity, assessment outcomes and operational health. Personal assessment records are accessible only to authorised administrators and access to individual records is audited.</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link href="/admin/feedback" className="rounded-2xl border border-ink/10 bg-white p-5 transition hover:border-violet"><p className="text-xs font-semibold text-ink/45">USER VOICE</p><p className="mt-3 text-xl font-semibold">Feedback inbox ↗</p><p className="mt-1 text-xs text-ink/55">General feedback and suggestions</p></Link>

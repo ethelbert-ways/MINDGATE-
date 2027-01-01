@@ -36,7 +36,7 @@ export function AssessmentReviewControls({ id, initialStatus, initialResponse, o
   }
 
   return <div className="mt-6 border-t border-ink/10 pt-5">
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid min-w-0 gap-4 md:grid-cols-2">
       <label className="text-xs font-semibold text-ink/60">Review status
         <select value={status} onChange={(event) => setStatus(event.target.value)} className="mt-2 w-full rounded-xl border border-ink/15 bg-mist px-3 py-3 text-sm font-normal text-ink">
           <option value="submitted">Submitted</option>
@@ -55,6 +55,6 @@ export function AssessmentReviewControls({ id, initialStatus, initialResponse, o
     </div>
     {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
     {notice && <p role="status" className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>}
-    <button type="button" disabled={busy} onClick={save} className="mt-4 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white hover:bg-violet disabled:opacity-50">{busy ? "Saving…" : "Save review update ↗"}</button>
+    <button type="button" disabled={busy} onClick={save} className="mt-4 w-full rounded-xl bg-ink px-5 py-3 text-xs font-semibold text-white hover:bg-violet disabled:opacity-50 sm:w-auto sm:rounded-full">{busy ? "Saving…" : "Save review update ↗"}</button>
   </div>;
 }
