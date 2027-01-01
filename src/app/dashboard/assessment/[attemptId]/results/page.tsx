@@ -68,13 +68,13 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
 
   return (
     <main className="min-h-screen bg-mist text-ink">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6">
         <Link href="/dashboard" className="text-sm font-semibold text-violet">← Back to your workspace</Link>
         <span className="text-sm font-semibold tracking-tight">mindgate<span className="text-violet">.</span></span>
       </nav>
       <section className="mx-auto max-w-5xl px-6 pb-20 pt-8">
         <p className="text-xs font-semibold tracking-[.2em] text-violet">PERSONAL ASSESSMENT / RESULTS</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl">{report?.title || "Your assessment"}</h1>
+        <h1 className="mt-4 break-words text-3xl font-semibold tracking-[-.05em] sm:text-5xl">{report?.title || "Your assessment"}</h1>
         {report ? (
           <>
             <div className="mt-7 rounded-[1.7rem] bg-ink p-8 text-white sm:p-10">
@@ -90,7 +90,7 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
                   const details = evidenceByDimension.get(item.dimension_id);
                   return (
                     <article key={item.dimension_id} className="rounded-3xl border border-ink/10 bg-white p-6">
-                      <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">{(item.dimensions as { name?: string } | null)?.name || "Dimension"}</h3><span className="rounded-full bg-mist px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink/55">Evidence: {item.evidence_level}</span></div>
+                      <div className="flex flex-wrap items-start justify-between gap-3"><h3 className="font-semibold">{(item.dimensions as { name?: string } | null)?.name || "Dimension"}</h3><span className="rounded-full bg-mist px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink/55">Evidence: {item.evidence_level}</span></div>
                       <p className="mt-4 text-sm leading-7 text-ink/65">{item.observation}</p>
                       {!!details?.evidence?.length && <div className="mt-5 border-l-2 border-violet/30 pl-4"><p className="text-[10px] font-semibold tracking-[.14em] text-violet">FROM YOUR RESPONSE</p>{details.evidence.map((excerpt, index) => <blockquote key={index} className="mt-2 text-xs italic leading-6 text-ink/60">“{excerpt}”</blockquote>)}</div>}
                       {details?.uncertainty && <p className="mt-4 text-[11px] leading-5 text-ink/45"><strong>Uncertainty:</strong> {details.uncertainty}</p>}
