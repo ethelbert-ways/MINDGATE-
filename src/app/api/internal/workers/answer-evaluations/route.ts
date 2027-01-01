@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { evaluateWithGemini } from "@/lib/ai/gemini";
+import { evaluateWithGemini, GEMINI_MODEL_ID } from "@/lib/ai/gemini";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       const { data: evaluation, error: insertError } = await supabase.from("answer_evaluations").insert({
         answer_id: answerId, user_id: userId, evaluation_version_id: version?.id ?? null,
         prompt_version: "answer-eval-prompt-1.0", rubric_version: version?.rubric_version || "mindgate-dimension-rubric-1.0",
-        provider: "google", model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+        provider: "google", model: GEMINI_MODEL_ID,
         status: "running", run_number: runNumber, triggered_by: "submission", is_current: false,
         started_at: new Date().toISOString()
       }).select("id").single();
