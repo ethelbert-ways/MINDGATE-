@@ -39,7 +39,7 @@ jobs:
             echo "Answer worker invocation ${invocation}/5"
             response="$(curl --fail-with-body --silent --show-error \
               --connect-timeout 8 \
-              --max-time 48 \
+              --max-time 55 \
               --request POST \
               --header "Authorization: Bearer ${CRON_SECRET}" \
               "${WORKER_BASE_URL}/api/internal/workers/answer-evaluations")"
