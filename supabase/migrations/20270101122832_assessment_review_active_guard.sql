@@ -1,0 +1,1 @@
+create unique index assessment_reviews_one_active_per_attempt_idx on public.assessment_reviews(user_id, attempt_id) where status in ('submitted','in_review','needs_information');

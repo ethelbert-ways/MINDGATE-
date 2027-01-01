@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { FeedbackForm } from "@/components/feedback-form";
+import { AssessmentReviewPanel } from "@/components/assessment-review-panel";
 
 type Report = {
   title?: string;
@@ -27,6 +28,12 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
   const { data: evaluation } = await supabase.from("evaluations")
     .select("id,report,completed_at").eq("attempt_id", attemptId).eq("user_id", user.id)
     .eq("status", "succeeded").eq("is_current", true).maybeSingle();
+
+  const { data: reviewRequests } = evaluation
+    ? await supabase.from("assessment_reviews")
+        .select("id,category,message,status,staff_response,created_at,updated_at")
+        .eq("attempt_id", attemptId).eq("user_id", user.id).order("created_at", { ascending: false })
+    : { data: [] };
 
   const { data: observations } = evaluation
     ? await supabase.from("dimension_observations")
@@ -106,6 +113,7 @@ export default async function AssessmentResultsPage({ params }: { params: Promis
             <Link href="/dashboard" className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">Return to dashboard</Link>
           </div>
         )}
+        {evaluation && <AssessmentReviewPanel attemptId={attemptId} evaluationId={evaluation.id} initialReviews={(reviewRequests || []) as Array<{ id: string; category: string; message: string; status: string; staff_response: string | null; created_at: string; updated_at: string }>} />}
         <div className="mt-10"><FeedbackForm source="assessment_results" /></div>
       </section>
     </main>
