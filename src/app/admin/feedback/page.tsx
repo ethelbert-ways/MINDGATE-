@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { FeedbackStatusControl } from "@/components/admin/feedback-status-control";
 
 type FeedbackItem = {
   id: string;
@@ -48,7 +49,7 @@ export default async function AdminFeedbackPage() {
             <div><p className="font-semibold">{categoryLabels[item.category] || item.category}</p><a href={`mailto:${item.user_email}`} className="mt-1 inline-block break-all text-sm text-violet hover:underline">{item.user_email}</a><p className="mt-1 text-[11px] text-ink/40">{new Date(item.created_at).toLocaleString()} · {item.source === "assessment_results" ? "Assessment results" : "Landing page"}</p></div>
             <div className="text-right"><span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold capitalize text-ink/60">{item.status.replaceAll("_", " ")}</span><p className="mt-2 text-xs text-ink/50">{item.rating ? `${item.rating}/5 rating` : "No rating"}</p></div>
           </div>
-          <p className="mt-6 whitespace-pre-wrap text-sm leading-7 text-ink/75">{item.message}</p>
+          <p className="mt-6 whitespace-pre-wrap text-sm leading-7 text-ink/75">{item.message}</p>\n          <FeedbackStatusControl id={item.id} initialStatus={item.status} />
           {item.admin_notes && <p className="mt-4 rounded-xl bg-mist p-4 text-xs leading-6 text-ink/60">Internal note: {item.admin_notes}</p>}
         </article>)}
       </div>}
